@@ -21,4 +21,12 @@
     nerd-fonts.fira-code
     nerd-fonts.droid-sans-mono
   ];
+
+  services.syncthing = {
+    enable = true;
+    user = user.username;
+    dataDir = "/home/${user.username}";
+    configDir = "/home/${user.username}/.config/syncthing";
+    openDefaultPorts = true;
+  };
 }

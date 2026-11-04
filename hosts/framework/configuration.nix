@@ -139,6 +139,7 @@
       "video"
       "audio"
       "libvirtd"
+      "uinput"
     ];
   };
 
