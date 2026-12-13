@@ -13,10 +13,6 @@
         package = pkgs.yaziPlugins.no-status;
         setup = true;
       };
-      allmytoes = {
-        package = pkgs.yaziPlugins.allmytoes;
-        setup = true;
-      };
       ouch.package = pkgs.yaziPlugins.ouch;
       smart-enter.package = pkgs.yaziPlugins.smart-enter;
       kdeconnect-send = {
@@ -26,45 +22,12 @@
     settings.plugin = {
       prepend_previewers = [
         {
-          mime = "image/svg+xml";
-          run = "magick";
-        }
-        {
-          mime = "image/heic";
-          run = "magick";
-        }
-        {
-          mime = "image/jxl";
-          run = "magick";
-        }
-        {
-          mime = "image/*";
-          run = "allmytoes";
-        }
-        {
-          mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}";
+          mime = "application/";
           run = "ouch";
         }
       ];
 
       prepend_preloaders = [
-        {
-          mime = "image/svg+xml";
-          run = "magick";
-        }
-        {
-          mime = "image/heic";
-          run = "magick";
-        }
-        {
-          mime = "image/jxl";
-          run = "magick";
-        }
-        {
-          mime = "image/*";
-          run = "allmytoes";
-        }
-
         {
           mime = "application/";
           run = "mediainfo";
@@ -97,7 +60,6 @@
       pkgs.ouch
       pkgs.mediainfo
       pkgs.exiftool
-      pkgs.allmytoes
       pkgs.imagemagick
     ];
   };

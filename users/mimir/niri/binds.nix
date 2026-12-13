@@ -42,7 +42,11 @@ in {
     "Mod+P" = dmsKey "Cycle Power Profile" ["powerprofile" "toggle"];
     "Mod+Alt+T" = dmsKey "Show Process List" ["processlist" "toggle"];
     "Mod+Y" = dmsKey "Wallpaper Carousel" ["wallpaperCarousel" "toggle"];
+
+    "XF86AudioMedia" = dmsKey "Spotlight" ["spotlight-bar" "toggle"];
+    "Print" = dmsKey "Print" ["niri" "screenshot"];
     #-----------
+
     #---Audio---
     "XF86AudioPlay" = mediaKey "Play/Pause Media" ["mpris" "playPause"];
     "XF86AudioPrev" = mediaKey "Previous Track" ["mpris" "previous"];
@@ -51,6 +55,7 @@ in {
     "XF86AudioRaiseVolume" = volumeKey "Volume Up" ["audio" "increment" "5"];
     "XF86AudioMute" = volumeKey "Mute Volume" ["audio" "mute"];
     #-----------
+
     #---Screen--
     "XF86MonBrightnessUp" = {
       _props.hotkey-overlay-title = "Brightness Up";
@@ -61,6 +66,22 @@ in {
       spawn = dms ["brightness" "decrement" "5" ""];
     };
     #-----------
+
+    #---Mouse---
+    "Mod+MouseMiddle".toggle-overview = [];
+    "Mod+MouseForward" = dmsKey "Toggle Spotlight Bar" ["spotlight-bar" "toggle"];
+    "Mod+WheelScrollRight".focus-column-right = {};
+    "Mod+WheelScrollLeft".focus-column-left = {};
+    "Mod+WheelScrollDown" = {
+      _props.cooldown-ms = 150;
+      focus-workspace-down = {};
+    };
+    "Mod+WheelScrollUp" = {
+      _props.cooldown-ms = 150;
+      focus-workspace-up = {};
+    };
+    #-----------
+
     #---Niri----
     "Mod+Shift+Slash" = {
       _props = {
@@ -166,6 +187,10 @@ in {
     "Mod+E" = {
       _props.hotkey-overlay-title = "Open File Manager";
       spawn = exec pkgs.nautilus;
+    };
+    "Mod+B" = {
+      _props.hotkey-overlay-title = "Open Firefox";
+      spawn = ["firefox"];
     };
 
     "Mod+Z" = {

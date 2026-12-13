@@ -1,22 +1,16 @@
-{lib, ...}: {
+{
+  lib,
+  pkgs,
+  ...
+}: {
   nixpkgs.config.allowUnfreePredicate = pkg:
     builtins.elem (lib.getName pkg) [
       "steam"
       "steam-unwrapped"
+      "steam-with-millennium"
     ];
 
-  services.sunshine = {
-    enable = true;
-    autoStart = true;
-    capSysAdmin = true;
-    openFirewall = true;
-  };
   programs = {
-    moonlight-qt = {
-      capSysNice = true;
-      enable = true;
-    };
-
     gamemode = {
       enable = true;
       enableRenice = true;
@@ -31,6 +25,7 @@
     steam = {
       enable = true;
       remotePlay.openFirewall = true;
+      package = pkgs.steamWithMillennium;
     };
   };
 }

@@ -100,6 +100,29 @@
               delete_to_trash = true;
             };
           };
+          snacks-nvim = {
+            enable = true;
+            setupOpts = {
+              image = {
+                enabled = true;
+                formats = ["png" "jpg" "jpeg" "gif" "webp" "jxl"];
+              };
+              zen = {
+                enabled = true;
+                toggles = {
+                  dim = true;
+                  git_signs = false;
+                  mini_diff_signs = false;
+                };
+                center = true;
+                show = {
+                  statusline = false;
+                  tabline = false;
+                };
+              };
+            };
+          };
+
           nix-develop.enable = true;
           direnv.enable = true;
           undotree.enable = true;
@@ -153,7 +176,17 @@
           html.enable = true;
           css.enable = true;
 
-          python.enable = true;
+          python = {
+            enable = true;
+            lsp = {
+              enable = true;
+              servers = ["basedpyright"];
+            };
+            format = {
+              enable = true;
+              type = ["ruff"];
+            };
+          };
         };
 
         theme = {
@@ -185,6 +218,22 @@
             action = ":Oil<CR>";
             silent = true;
             desc = "Open Oil (File Explorer)";
+          }
+          {
+            key = "<leader>z";
+            mode = "n";
+            lua = true;
+            silent = true;
+            action = "function() Snacks.zen() end";
+            desc = "Toggle Zen Mode";
+          }
+          {
+            key = "<leader>Z";
+            mode = "n";
+            lua = true;
+            silent = true;
+            action = "function() Snacks.zen.zoom() end";
+            desc = "Toggle Zen Zoom";
           }
         ];
       };

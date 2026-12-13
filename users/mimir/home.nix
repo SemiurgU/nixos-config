@@ -22,25 +22,20 @@
       extraConfig = "
       include dank-tabs.conf
       include dank-theme.conf
+      restore_session_after_logout yes
         ";
     };
     zathura.enable = true;
-    lutris.enable = true;
   };
 
   home = {
     preferXdgDirectories = true;
     packages = with pkgs; [
       qimgv
-      piper
-      gh
       ripgrep
-      qbittorrent-enhanced
       proton-vpn
       lazygit
-      networkmanagerapplet
       ffmpegthumbnailer
-      kdePackages.kimageformats
     ];
 
     sessionVariables = {

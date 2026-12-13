@@ -10,6 +10,7 @@
     ./mullvad.nix
     ./dux.nix
     ./steam.nix
+    ./arr.nix
   ];
 
   programs.nh = {
@@ -21,7 +22,6 @@
     nerd-fonts.fira-code
     nerd-fonts.droid-sans-mono
   ];
-
   services.syncthing = {
     enable = true;
     user = user.username;

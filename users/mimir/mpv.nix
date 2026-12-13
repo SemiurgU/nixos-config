@@ -3,9 +3,12 @@
     enable = true;
     config = {
       cache = "yes";
-      demuxer-max-bytes = "1024MiB";
-      demuxer-max-back-bytes = "512MiB";
+      demuxer-max-bytes = "4GiB";
+      demuxer-max-back-bytes = "2GiB";
+      demuxer-readahead-secs = 3600;
       osc = true;
+      keep-open = false;
+      idle = false;
       sub-auto = "fuzzy";
       audio-file-auto = "fuzzy";
       ytdl-format = "bestvideo+bestaudio/best";

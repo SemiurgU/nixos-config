@@ -5,10 +5,8 @@
   ...
 }: {
   imports = [
-    ./hardware-configuration.nix
     ./disko-framework.nix
     ../../module
-    inputs.win98se-plymouth.nixosModules.default
     inputs.nix-index-database.nixosModules.default
   ];
 
@@ -20,19 +18,23 @@
     trusted-users = ["root" user.username];
   };
   nix.extraOptions = "use-xdg-base-directories = true\n";
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+  };
+
+  services.bootvine.enable = true;
+  services.printing = {
+    enable = true;
+    drivers = with pkgs; [
+      cups-filters
+      cups-browsed
+    ];
+  };
+  services.ipp-usb.enable = true;
 
   boot = {
-    plymouth = {
-      enable = true;
-      win98se.label.mode = "none";
-    };
-
-    consoleLogLevel = 3;
-    initrd = {
-      kernelModules = ["i915"];
-    };
-
-    loader.timeout = 0;
     loader = {
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
@@ -50,13 +52,9 @@
     kernel.sysctl."vm.swappiness" = 1;
   };
 
-  systemd.services.display-manager = {
-    after = ["plymouth-quit-wait.service"];
-    wants = ["plymouth-quit-wait.service"];
-  };
-
   security.rtkit.enable = true;
   hardware = {
+    facter.reportPath = ./facter.json;
     graphics = {
       enable = true;
       extraPackages = with pkgs; [
@@ -82,8 +80,8 @@
     nix-index.package = inputs.nix-index-database.packages.${pkgs.stdenv.hostPlatform.system}.nix-index-with-small-db;
   };
   services = {
-    scx.enable = true;
-    scx.scheduler = "scx_lavd";
+    scx-loader.enable = true;
+    scx-loader.config.default_sched = "scx_lavd";
     upower.enable = true;
     power-profiles-daemon.enable = true;
     framework-control.enable = true;
@@ -101,7 +99,6 @@
 
     pipewire = {
       enable = true;
-      jack.enable = true;
       pulse.enable = true;
     };
 
@@ -122,6 +119,7 @@
     hostName = "framework";
     networkmanager.enable = true;
     networkmanager.wifi.powersave = true;
+    interfaces.wlp166s0.useDHCP = false;
   };
 
   time.timeZone = "Europe/Rome";
